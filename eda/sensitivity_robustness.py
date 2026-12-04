@@ -64,13 +64,13 @@ long_ids = [row["id"] for row in test if len(row["sentence"]) > 512]
 
 predictions = {"Logistic regression": lr_test_predictions}
 bert_files = {
-    "Multilingual BERT": "bert-base-multilingual-cased_test_preds.jsonl",
-    "Chinese BERT": "bert-base-chinese_test_preds.jsonl",
-    "Cantonese BERT": "hon9kon9ize_bert-base-cantonese_test_preds.jsonl",
+    "Multilingual BERT": "bert-base-multilingual-cased_seed42_test_preds.jsonl",
+    "Chinese BERT": "bert-base-chinese_seed42_test_preds.jsonl",
+    "Cantonese BERT": "hon9kon9ize_bert-base-cantonese_seed42_test_preds.jsonl",
 }
 
 for name, filename in bert_files.items():
-    rows = read_jsonl(folder / "predictions" / filename)
+    rows = read_jsonl(folder / "predictions" / "trainer_batch16" / filename)
     saved_labels = {row["id"]: row["label"] for row in rows}
     if len(rows) != len(test) or saved_labels != test_labels:
         raise ValueError(f"{filename} does not match test.jsonl")
