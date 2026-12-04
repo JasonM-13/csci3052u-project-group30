@@ -1,0 +1,17 @@
+# Versions the reported results were produced with (Python 3.14, Linux).
+# Install: pip install -r requirements.txt
+
+# Baselines and statistics (naive_baseline.py, lr_baseline.py, eda/*.py)
+scikit-learn==1.9.1
+numpy==2.5.5
+scipy==1.18.1
+
+# BERT fine-tuning (bert_finetune.py, train_bert.py). Needs a CUDA GPU;
+# if pip picks a CPU-only torch, install the CUDA build from pytorch.org first.
+torch==2.15.0
+transformers==5.23.0
+accelerate==1.16.0
+
+# Plots and the EDA notebook (plot_lr.py, eda/eda.ipynb)
+matplotlib==3.10.8
+pandas==3.0.6
